@@ -5,7 +5,7 @@ namespace WeatherStation26.Models
 {
     // The weather right now as text that is ready to show on the screen.
     // The XAML pages use data binding: a label with Text="{Binding Temperature}" shows the Temperature property of this class.
-    public class Class1
+    public class CurrentInfo
     {
         public string PlaceName { get; set; } = "";
         public string Emoji { get; set; };
