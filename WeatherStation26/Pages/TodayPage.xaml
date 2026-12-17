@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- TodayPage: the weather right now for the chosen place, and the next 24 hours.
+     InfoBox is the big green card. The labels in it use data binding: {Binding Temperature} shows the Temperature
+     property of the CurrentInfo object that TodayPage.xaml.cs sets as its BindingContext. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeatherStation26.Pages.TodayPage"
+             Style="{StaticResource PageStyle}"
+             Title="Today">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12" MaximumWidthRequest="600" HorizontalOptions="Center">
+
+            <!-- A drop-down list of places, and your picture (only shown if you chose one in Settings). -->
+            <Border Style="{StaticResource Card}" Padding="14,2">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Picker x:Name="PlacePicker" Title="Choose a place" SelectedIndexChanged="OnPlaceChanged" />
+                    <Border Grid.Column="1" WidthRequest="40" HeightRequest="40" StrokeShape="Ellipse" StrokeThickness="0"
+                            VerticalOptions="Center">
+                        <Image x:Name="ProfileImage" Aspect="AspectFill" IsVisible="False" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Mark the place as a favourite, and a row of favourite places to go back to quickly. -->
+            <Button x:Name="FavouriteButton" Text="☆ Add to favourites" Clicked="OnFavouriteToggled" HorizontalOptions="Start" />
+            <CollectionView x:Name="FavouritesList" ItemsLayout="HorizontalList" HeightRequest="56" IsVisible="False">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Button Text="{Binding .}" Margin="0,0,8,0" Clicked="OnFavouriteClicked" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label x:Name="StatusLabel" HorizontalOptions="Center" FontSize="12" />
+
+            <!-- The big green card with the weather now. It is hidden until the weather has loaded. -->
+            <Border x:Name="InfoBox" Style="{StaticResource HeroCard}" IsVisible="False" Opacity="0">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding PlaceName}" TextColor="White" FontSize="22" />
+                    <HorizontalStackLayout Spacing="14">
+                        <Label Text="{Binding Emoji}" FontSize="56" VerticalOptions="Center" />
+                        <Label Text="{Binding Temperature}" TextColor="White" FontSize="60" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding Description}" TextColor="White" FontSize="20" FontAttributes="Bold" />
+                    <Label Text="{Binding FeelsLike}" TextColor="White" />
+                    <Label Text="{Binding HighLow}" TextColor="White" />
+                    <Label Text="{Binding Wind, StringFormat='Wind: {0}'}" TextColor="White" Margin="0,8,0,0" />
+                    <Label Text="{Binding Humidity, StringFormat='Humidity: {0}'}" TextColor="White" />
+                    <Label Text="{Binding Rain, StringFormat='Chance of rain today: {0}'}" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- What to wear. -->
+            <Border x:Name="TipBox" Style="{StaticResource Card}" IsVisible="False">
+                <Label x:Name="TipLabel" FontAttributes="Italic" />
+            </Border>
+
+            <!-- The next 24 hours. A CollectionView shows a list. ItemTemplate says how one item looks.
+                 HorizontalList makes the list go sideways. -->
+            <Border x:Name="HoursBox" Style="{StaticResource Card}" IsVisible="False">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Next 24 hours" FontAttributes="Bold" />
+                    <CollectionView x:Name="HoursList" ItemsLayout="HorizontalList" HeightRequest="110">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout Padding="8" WidthRequest="64" Spacing="4">
+                                    <Label Text="{Binding Time}" HorizontalOptions="Center" FontSize="13" />
+                                    <Label Text="{Binding Emoji}" FontSize="26" HorizontalOptions="Center" />
+                                    <Label Text="{Binding Temp}" HorizontalOptions="Center" FontAttributes="Bold" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Refresh" Clicked="OnRefreshClicked" />
+
+            <!-- The Open-Meteo credit. It is a link: tapping it runs OnCreditTapped. -->
+            <Label Text="Weather data by Open-Meteo.com" TextColor="#8EC5FF" TextDecorations="Underline"
+                   HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCreditTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
