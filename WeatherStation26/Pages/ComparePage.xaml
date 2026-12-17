@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ComparePage: choose two places and see their weather side by side.
+     LeftBox and RightBox each get a CurrentInfo object as their BindingContext (see ComparePage.xaml.cs). -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeatherStation26.Pages.ComparePage"
+             Style="{StaticResource PageStyle}"
+             Title="Compare">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12" MaximumWidthRequest="600" HorizontalOptions="Center">
+
+            <Border Style="{StaticResource Card}" Padding="14,2">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Picker x:Name="LeftPicker" Title="First place" />
+                    <Picker x:Name="RightPicker" Grid.Column="1" Title="Second place" />
+                </Grid>
+            </Border>
+
+            <Button Text="Compare" Clicked="OnCompareClicked" />
+            <Label x:Name="StatusLabel" HorizontalOptions="Center" />
+
+            <!-- The two columns. Both use the same labels, because both show a CurrentInfo. -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Border x:Name="LeftBox" Style="{StaticResource Card}" IsVisible="False">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding PlaceName}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="{Binding Emoji}" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="{Binding Temperature}" FontSize="36" HorizontalOptions="Center" />
+                        <Label Text="{Binding Description}" HorizontalOptions="Center" />
+                        <Label Text="{Binding HighLow}" FontSize="12" HorizontalOptions="Center" />
+                        <Label Text="{Binding Wind, StringFormat='Wind: {0}'}" HorizontalOptions="Center" />
+                        <Label Text="{Binding Humidity, StringFormat='Humidity: {0}'}" HorizontalOptions="Center" />
+                        <Label Text="{Binding Rain, StringFormat='Rain: {0}'}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border x:Name="RightBox" Grid.Column="1" Style="{StaticResource Card}" IsVisible="False">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding PlaceName}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Text="{Binding Emoji}" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="{Binding Temperature}" FontSize="36" HorizontalOptions="Center" />
+                        <Label Text="{Binding Description}" HorizontalOptions="Center" />
+                        <Label Text="{Binding HighLow}" FontSize="12" HorizontalOptions="Center" />
+                        <Label Text="{Binding Wind, StringFormat='Wind: {0}'}" HorizontalOptions="Center" />
+                        <Label Text="{Binding Humidity, StringFormat='Humidity: {0}'}" HorizontalOptions="Center" />
+                        <Label Text="{Binding Rain, StringFormat='Rain: {0}'}" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- A sentence saying which place is warmer and which is drier. -->
+            <Border x:Name="SummaryBox" Style="{StaticResource Card}" IsVisible="False">
+                <Label x:Name="SummaryLabel" FontAttributes="Bold" HorizontalOptions="Center" />
+            </Border>
+
+            <Label Text="Weather data by Open-Meteo.com" TextColor="#8EC5FF" TextDecorations="Underline"
+                   HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCreditTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
