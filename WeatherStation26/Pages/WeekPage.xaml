@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- WeekPage: the forecast for the next 7 days, as a list of cards. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeatherStation26.Pages.WeekPage"
+             Style="{StaticResource PageStyle}"
+             Title="Week">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16" RowSpacing="10" MaximumWidthRequest="600" HorizontalOptions="Center">
+        <Label x:Name="PlaceLabel" FontSize="28" FontAttributes="Bold" />
+        <Label x:Name="StatusLabel" Grid.Row="1" FontSize="12" />
+
+        <!-- The list. Every item in the list is a DayRow, and the labels bind to its properties.
+             ItemSpacing leaves a gap between the cards. -->
+        <CollectionView x:Name="DaysList" Grid.Row="2">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Card}" Padding="12">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <Label Text="{Binding Emoji}" FontSize="36" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1">
+                                <Label Text="{Binding Day}" FontAttributes="Bold" />
+                                <Label Text="{Binding Description}" />
+                                <Label Text="{Binding Wind, StringFormat='Wind: {0}'}" FontSize="12" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" HorizontalOptions="End" VerticalOptions="Center">
+                                <Label Text="{Binding HighLow}" FontAttributes="Bold" FontSize="18" HorizontalOptions="End" />
+                                <Label Text="{Binding Rain, StringFormat='Rain: {0}'}" FontSize="12" HorizontalOptions="End" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="3" Text="Refresh" Clicked="OnRefreshClicked" />
+    </Grid>
+</ContentPage>

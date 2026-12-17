@@ -15,9 +15,8 @@ public class CachedForecast
     // when it was downloaded, and whether it is an old saved copy because the download failed.
     public class ForecastResult
         {
-            public        public WeatherResponse? Waether { get; set; }
-? Weather {  get; set; }
-            public DataTime SavedAtUtc { get; set; }
+            public WeatherResponse? Waether { get; set; }
+            public DateTime SavedAtUtc { get; set; }
             public bool isOld {  get; set; }
         }
 }
