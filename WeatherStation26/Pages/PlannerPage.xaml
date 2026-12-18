@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- PlannerPage: plan an activity (a run, a cycle, a picnic...) for a day in the next week.
+     Each planned activity is shown with the forecast for that day and some advice. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeatherStation26.Pages.PlannerPage"
+             Style="{StaticResource PageStyle}"
+             Title="Planner">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12" MaximumWidthRequest="600" HorizontalOptions="Center">
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Plan an activity" FontSize="22" FontAttributes="Bold" />
+                    <Entry x:Name="TitleEntry" Placeholder="Name, for example: Run in the park" />
+                    <Entry x:Name="NotesEntry" Placeholder="Notes (optional)" />
+                    <Picker x:Name="KindPicker" Title="Type of activity" />
+                    <DatePicker x:Name="DatePick" />
+                    <Picker x:Name="PlacePicker" Title="Place" />
+                    <Button Text="Add to planner" Clicked="OnAddClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Your planned activities" FontSize="22" FontAttributes="Bold" />
+            <Label x:Name="EmptyLabel" Text="Nothing planned yet." />
+
+            <!-- The list. Every item is an ActivityRow. -->
+            <CollectionView x:Name="ActivityList">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="18" />
+                                <Label Text="{Binding Detail}" />
+                                <Label Text="{Binding Forecast}" />
+                                <Label Text="{Binding Advice}" FontAttributes="Italic" />
+                                <Label Text="{Binding Notes}" />
+                                <HorizontalStackLayout Spacing="10">
+                                    <Button Text="{Binding DoneButtonText}" Clicked="OnDoneClicked" />
+                                    <Button Text="Delete" Clicked="OnDeleteClicked" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
