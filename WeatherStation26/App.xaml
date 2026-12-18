@@ -1,4 +1,7 @@
 ﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<!-- App.xaml: things shared by every page. Colors.xaml and Styles.xaml come with the project template.
+     Below them are three styles of our own: PageStyle (the page background), Card (a see-through rounded box)
+     and HeroCard (the big box on the Today page). A page uses one with Style="{StaticResource Card}". -->
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:WeatherStation26"
@@ -9,6 +12,52 @@
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Dark blue sky look, like the iPhone Weather app. Every page uses PageStyle for the background.
+                 Card is a see-through rounded box. Label, Picker, Entry and DatePicker are white by default. -->
+            <Style x:Key="PageStyle" TargetType="ContentPage">
+                <Setter Property="Background">
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#0B1228" Offset="0.0" />
+                        <GradientStop Color="#27315C" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Setter>
+            </Style>
+
+            <Style x:Key="Card" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="#26FFFFFF" />
+                <Setter Property="Stroke" Value="#1FFFFFFF" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+                <Setter Property="Padding" Value="14" />
+            </Style>
+
+            <Style x:Key="HeroCard" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="Padding" Value="10,20" />
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="TitleColor" Value="#B8C0DC" />
+            </Style>
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="PlaceholderColor" Value="#B8C0DC" />
+            </Style>
+            <Style TargetType="DatePicker">
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor" Value="#3DFFFFFF" />
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="CornerRadius" Value="20" />
+            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
+
