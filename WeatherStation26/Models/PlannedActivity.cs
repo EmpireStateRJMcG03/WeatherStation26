@@ -9,10 +9,10 @@ namespace WeatherStation26.Models
         public string Id { get; set; } = "";
         public string Title { get; set; } = "";
         public string Kind { get; set; } = "";
-        public DateTime Data { get; set; };
-        public string PlaceNman { get; set; };
+        public DateTime Date { get; set; }
+        public string PlaceName { get; set; } = "";
 
         public string Notes { get; set; } = "";
-        public bool isdi = On{get; set;} = = false;
+        public bool IsDone {get; set;} =  false;
     }
 }

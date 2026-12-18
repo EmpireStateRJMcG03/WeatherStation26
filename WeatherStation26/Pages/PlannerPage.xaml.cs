@@ -63,7 +63,7 @@ public partial class PlannerPage : ContentPage
         activity.Id = Guid.NewGuid().ToString();
         activity.Title = TitleEntry.Text.Trim();
         activity.Kind = (string)KindPicker.SelectedItem;
-        activity.Date = DatePick.Date;
+        activity.Date = DatePick.Date ?? DateTime.Today;
         activity.PlaceName = (string)PlacePicker.SelectedItem;
         if (NotesEntry.Text != null) activity.Notes = NotesEntry.Text.Trim();
 

@@ -8,9 +8,9 @@ namespace WeatherStation26.Models
     public class CurrentInfo
     {
         public string PlaceName { get; set; } = "";
-        public string Emoji { get; set; };
-        publiic stinf Temperature   { get; set; } = "--";
-        public string Description { get; set; };
+        public string Emoji { get; set; } = "";
+        public string Temperature   { get; set; } = "--";
+        public string Description { get; set; } = "";
         public string FeelsLike { get; set; } = "";
         public string HighLow { get; set; } = "";
         public string Rain { get; set; } = "--";
@@ -58,4 +58,4 @@ namespace WeatherStation26.Models
 
 }
 
-}
+

@@ -9,14 +9,14 @@ public class CachedForecast
     {
         // When the forecast was downloaded (in UTC time)
         public DateTime SavedAtUtc { get; set; }
-        public WeatherResponse? Waether { get; set; }
+        public WeatherResponse? Weather { get; set; }
     }
     // What WeatherService gives back to a page: the forecast (null if there is none),
     // when it was downloaded, and whether it is an old saved copy because the download failed.
     public class ForecastResult
         {
-            public WeatherResponse? Waether { get; set; }
+            public WeatherResponse? Weather { get; set; }
             public DateTime SavedAtUtc { get; set; }
-            public bool isOld {  get; set; }
+            public bool IsOld {  get; set; }
         }
 }

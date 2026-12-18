@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- SettingsPage: the settings, your picture, and a way to add more places.
+     A change to a setting is saved straight away and takes effect straight away. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeatherStation26.Pages.SettingsPage"
+             Style="{StaticResource PageStyle}"
+             Title="Settings">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12" MaximumWidthRequest="600" HorizontalOptions="Center">
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Theme" FontAttributes="Bold" />
+                    <Picker x:Name="ThemePicker" SelectedIndexChanged="OnSettingChanged" />
+                    <Label Text="Temperature unit" FontAttributes="Bold" />
+                    <Picker x:Name="TempPicker" SelectedIndexChanged="OnSettingChanged" />
+                    <Label Text="Wind speed unit" FontAttributes="Bold" />
+                    <Picker x:Name="WindPicker" SelectedIndexChanged="OnSettingChanged" />
+                    <Label Text="Default place" FontAttributes="Bold" />
+                    <Picker x:Name="PlacePicker" SelectedIndexChanged="OnSettingChanged" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Your picture" FontAttributes="Bold" />
+                    <Image x:Name="PictureImage" WidthRequest="100" HeightRequest="100" HorizontalOptions="Start" />
+                    <Button Text="Choose a picture" Clicked="OnChoosePictureClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Add a place" FontAttributes="Bold" />
+                    <Entry x:Name="SearchEntry" Placeholder="Type a city name" Completed="OnSearchClicked" />
+                    <Button Text="Search" Clicked="OnSearchClicked" />
+                    <Label x:Name="SearchStatus" />
+                    <CollectionView x:Name="ResultsList" SelectionMode="Single" SelectionChanged="OnResultSelected" HeightRequest="220">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Label Text="{Binding Display}" Padding="8,10" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- The Open-Meteo credit. It is a link. -->
+            <Label Text="Weather data by Open-Meteo.com" TextColor="#8EC5FF" TextDecorations="Underline"
+                   HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCreditTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
