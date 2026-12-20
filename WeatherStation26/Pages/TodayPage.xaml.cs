@@ -68,6 +68,56 @@ public partial class TodayPage : ContentPage
     }
 
     // Shows the picture chosen in Settings, if there is one.
+    private async void OnSearchPressed(object? sender, EventArgs e)
+    {
+        string text = PlaceSearch.Text;
+        if (text == null || text.Trim() == "")
+        {
+            ResultsBox.IsVisible = false;
+            return;
+        }
+
+        StatusLabel.Text = "Searching...";
+        var found = await WeatherService.SearchPlacesAsync(text.Trim());
+
+        if (found == null)
+        {
+            StatusLabel.Text = "The search failed. Check your internet connection.";
+            ResultsBox.IsVisible = false;
+        }
+        else if (found.Count == 0)
+        {
+            StatusLabel.Text = "No places found.";
+            ResultsBox.IsVisible = false;
+        }
+        else
+        {
+            StatusLabel.Text = "Tap a place to see its weather.";
+            ResultsList.ItemsSource = found;
+            ResultsBox.IsVisible = true;
+        }
+    }
+
+    private async void OnResultSelected(object? sender, SelectionChangedEventArgs e)
+    {
+        if (e.CurrentSelection.Count == 0) return;
+        var chosen = (GeoResult)e.CurrentSelection[0];
+
+        var place = new SavedPlace();
+        place.Name = chosen.Name;
+        if (chosen.Country != "") place.Name = chosen.Name + ", " + chosen.Country;
+        place.Latitude = chosen.Latitude;
+        place.Longitude = chosen.Longitude;
+        PlaceStore.Add(place);
+        PlaceStore.SetLastPlace(place.Name);
+
+        ResultsList.SelectedItem = null;
+        ResultsBox.IsVisible = false;
+        PlaceSearch.Text = "";
+
+        FillPlacePicker();
+        await LoadWeatherAsync(false);
+    }
     private void ShowProfilePicture()
     {
         string file = SettingsStore.Current.PictureFile;

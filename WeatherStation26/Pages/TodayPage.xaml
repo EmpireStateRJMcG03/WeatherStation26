@@ -21,6 +21,18 @@
                 </Grid>
             </Border>
 
+            <SearchBar x:Name="PlaceSearch" Placeholder="Search for a place..." SearchButtonPressed="OnSearchPressed"
+           TextColor="White" PlaceholderColor="#B8C0DC" />
+            <Border x:Name="ResultsBox" Style="{StaticResource Card}" IsVisible="False">
+                <CollectionView x:Name="ResultsList" SelectionMode="Single" SelectionChanged="OnResultSelected" MaximumHeightRequest="220">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding Display}" Padding="4,8" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+       
             <!-- Mark the place as a favourite, and a row of favourite places to go back to quickly. -->
             <Button x:Name="FavouriteButton" Text="☆ Add to favourites" Clicked="OnFavouriteToggled" HorizontalOptions="Start" />
             <CollectionView x:Name="FavouritesList" ItemsLayout="HorizontalList" HeightRequest="56" IsVisible="False">
